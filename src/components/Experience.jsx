@@ -101,9 +101,6 @@ export default function Experience() {
                   <div className="flex flex-wrap items-center gap-2 text-slate-300 text-xs sm:text-sm font-medium mt-1">
                     <Building2 className="w-4 h-4 text-[#00F0FF]" />
                     <span className="text-[#00F0FF] font-semibold">{exp.company}</span>
-                    <span className="text-slate-500">•</span>
-                    <MapPin className="w-4 h-4 text-slate-400" />
-                    <span className="text-slate-400">{exp.location}</span>
                   </div>
                 </div>
 
