@@ -195,12 +195,12 @@ export default function Hero() {
               <div className="relative aspect-video w-full bg-black cursor-pointer" onClick={togglePlay}>
                 <video
                   ref={videoRef}
-                  src="/videos/hero-video.mp4"
+                  src="https://res.cloudinary.com/dwreo5bi/video/upload/v1785521473/hero-video_hskrwz.mp4"
                   autoPlay
                   loop
                   muted={isMuted}
                   playsInline
-                  preload="metadata"
+                  preload="auto"
                   className="w-full h-full object-cover"
                 />
 

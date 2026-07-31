@@ -200,7 +200,7 @@ export default function Projects() {
             <div className="relative aspect-video w-full bg-black cursor-pointer" onClick={togglePlay}>
               <video
                 ref={videoRef}
-                src="/videos/project-video.mp4"
+                src="https://res.cloudinary.com/dwreo5bi/video/upload/v1785526790/project-video_gvmyol.mp4"
                 playsInline
                 preload="metadata"
                 loop
