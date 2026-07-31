@@ -18,7 +18,7 @@ export default function Footer() {
             </div>
             <div>
               <span className="font-display font-bold text-white text-base">Mohamed Gowida</span>
-              <span className="text-xs text-slate-500 block font-mono">Video Editor & Motion Graphics Artist</span>
+              <span className="text-xs text-slate-500 block font-mono">Video Editing & Motion</span>
             </div>
           </div>
 

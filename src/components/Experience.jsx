@@ -1,75 +1,44 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Briefcase, Calendar, MapPin, CheckCircle2, Building2, Sparkles, ChevronRight } from 'lucide-react';
+import { Briefcase, Calendar, MapPin, CheckCircle2, Building2, Sparkles } from 'lucide-react';
 
 export default function Experience() {
   const experiences = [
     {
-      role: 'Video Editor and Motion Graphic Artist',
-      company: 'Deep Reach Marketing Agency',
-      location: 'Khobar, Saudi Arabia',
-      period: 'Apr 2025 – Present',
+      role: 'Video Editor, Motion Graphic Designer And AI Creator',
+      company: 'Deep Reach',
+      location: 'Saudi Arabia',
+      period: '2024 – Present',
       badge: 'Current Role',
       badgeColor: 'bg-[#FF6B00]/20 text-[#FF6B00] border-[#FF6B00]/40',
       bullets: [
-        'Creating and editing videos and animations for marketing campaigns.',
-        'Designing engaging motion graphics tailored for digital platforms.',
-        'Editing promotional content to enhance storytelling and audience impact.',
+        'Creating & editing commercial videos, promo edits, and high-impact marketing animations.',
+        'Designing engaging 2D/3D motion graphics tailored for digital platforms and commercial campaigns.',
+        'Leveraging cutting-edge AI creative tools and workflows to generate unique visual storytelling assets.',
       ],
     },
     {
-      role: 'Video Editor and Motion Graphic Artist',
-      company: 'DAAD Agency',
-      location: 'Egypt',
-      period: 'Sep 2023 – Present',
-      badge: 'Active Role',
+      role: 'Motion Graphics Designer And Video Editor',
+      company: 'Remote And Freelance',
+      location: 'Global / Remote',
+      period: '2023 – 2024',
+      badge: 'Freelance & Remote',
       badgeColor: 'bg-[#00F0FF]/20 text-[#00F0FF] border-[#00F0FF]/40',
       bullets: [
-        'Making creative motion graphic videos & video editing for marketing campaigns in Egypt and Saudi Arabia.',
-      ],
-    },
-    {
-      role: 'Motion Graphic Designer Freelancer',
-      company: 'Online / Remote',
-      location: 'Global / Remote',
-      period: 'Jul 2023 – Present',
-      badge: 'Freelance',
-      badgeColor: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40',
-      bullets: [
-        'Making creative ideas for customers like motion graphics videos, logo animation, voice-over, video editing, montage videos, and illustrations.',
-      ],
-    },
-    {
-      role: 'Maintenance Engineer',
-      company: 'National Cash Register Company (NCR)',
-      location: 'Cairo, Egypt',
-      period: 'Jul 2020 – Mar 2023',
-      badge: 'Engineering',
-      badgeColor: 'bg-purple-500/20 text-purple-400 border-purple-500/40',
-      bullets: [
-        'Responsible for the timely and proper installation, maintenance, and repair of ATMs and related financial machines and products.',
+        'Crafting creative motion graphics videos, logo reveals, voice-over sync, and promo montage edits.',
+        'Collaborating directly with international clients to deliver tailored visual branding and video solutions.',
       ],
     },
     {
       role: 'Motion Graphics Designer',
-      company: 'Media Platforms & Marketing',
-      location: 'Egypt',
-      period: 'Aug 2019 – May 2020',
-      badge: 'Motion',
-      badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/40',
+      company: 'DAAD',
+      location: 'Egypt & KSA',
+      period: '2020 – 2023',
+      badge: 'Agency Experience',
+      badgeColor: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40',
       bullets: [
-        'Design and animate 2D motion graphics for various media platforms and marketing purposes.',
-      ],
-    },
-    {
-      role: 'Application Developer',
-      company: 'Advanced Information Technology (AIT) Company',
-      location: 'Mansoura, Egypt',
-      period: 'Jan 2017 – Dec 2018',
-      badge: 'Tech & Dev',
-      badgeColor: 'bg-blue-500/20 text-blue-400 border-blue-500/40',
-      bullets: [
-        'Technical support, monitoring, and troubleshooting for computer systems design and testing desktop applications.',
+        'Producing creative 2D motion graphic videos & commercial video editing for marketing campaigns.',
+        'Designing animated brand assets, storyboards, and promotional content across media platforms.',
       ],
     },
   ];
@@ -93,7 +62,7 @@ export default function Experience() {
           </h2>
 
           <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
-            Proven track record of delivering promotional video edits, marketing campaign animations, and visual storytelling across marketing agencies in Saudi Arabia and Egypt.
+            Focused career trajectory delivering high-impact video editing, 2D/3D motion graphics, and AI creative solutions across top agencies and freelance projects.
           </p>
         </div>
 
@@ -105,7 +74,7 @@ export default function Experience() {
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
+              transition={{ duration: 0.5, delay: idx * 0.15 }}
               className="relative group"
             >
               {/* Timeline Indicator Dot */}

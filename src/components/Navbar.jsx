@@ -69,7 +69,7 @@ export default function Navbar() {
                 </span>
               </div>
               <span className="text-[10px] uppercase tracking-widest text-slate-400 font-mono font-medium -mt-1 group-hover:text-slate-200 transition-colors">
-                Motion & Video Artist
+                Video Editing & Motion
               </span>
             </div>
           </a>

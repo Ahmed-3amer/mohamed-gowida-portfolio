@@ -89,7 +89,7 @@ export default function Hero() {
               transition={{ duration: 0.7, delay: 0.2 }}
               className="text-slate-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 font-normal leading-relaxed"
             >
-              Hi, I'm <strong className="text-white font-semibold">Mohamed Gowida</strong> — a passionate Video Editor & Motion Graphic Artist specialized in commercial marketing campaigns, promo edits, 2D/3D animation, and color grading.
+              Hi, I'm <strong className="text-white font-semibold">Mohamed Gowida</strong> — a passionate Video Editing & Motion Specialist specialized in commercial marketing campaigns, promo edits, 2D/3D animation, and color grading.
             </motion.p>
 
             {/* CTAs */}

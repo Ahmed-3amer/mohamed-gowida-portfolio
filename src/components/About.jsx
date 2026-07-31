@@ -63,7 +63,7 @@ export default function About() {
               <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#080a0f]">
                 <img
                   src="/profile.png"
-                  alt="Mohamed Gowida - Video Editor & Motion Graphics Artist"
+                  alt="Mohamed Gowida - Video Editing & Motion Specialist"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 filter brightness-105 contrast-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#080a0f] via-transparent to-transparent opacity-80" />
@@ -72,7 +72,7 @@ export default function About() {
                 <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-[#10141d]/85 backdrop-blur-md border border-white/15 text-white flex items-center justify-between">
                   <div>
                     <h4 className="font-display text-sm font-bold text-white">Mohamed Gowida</h4>
-                    <p className="text-[11px] text-[#FF6B00] font-mono font-medium">Video Editor & Motion Artist</p>
+                    <p className="text-[11px] text-[#FF6B00] font-mono font-medium">Video Editing & Motion</p>
                   </div>
                   <span className="w-3 h-3 rounded-full bg-emerald-400 animate-ping" />
                 </div>
@@ -90,11 +90,11 @@ export default function About() {
           >
             <div className="space-y-4">
               <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
-                Passionate Video Editor & Motion Graphic Designer
+                Passionate Video Editing & Motion Specialist
               </h3>
 
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                Ambitious and dedicated video editor & motion graphic designer with a strong passion for creating visually striking designs. Seeking a dynamic position to apply creative skills in a professional setting, eager to contribute fresh ideas while utilizing deep knowledge of design principles and industry-standard software.
+                Ambitious and dedicated Video Editing & Motion specialist with a strong passion for creating visually striking designs. Seeking a dynamic position to apply creative skills in a professional setting, eager to contribute fresh ideas while utilizing deep knowledge of design principles and industry-standard software.
               </p>
 
               <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
