@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Cpu, Film, Layers, Sparkles, Wand2, Scissors, Music, Users, MessageSquare, Lightbulb, Zap, ShieldCheck } from 'lucide-react';
+import { Cpu, Film, Layers, Sparkles, Wand2, Scissors, Music, Users, MessageSquare, Lightbulb, Zap, ShieldCheck, Bot } from 'lucide-react';
 
 export default function Skills() {
   const softwareTools = [
@@ -58,6 +58,17 @@ export default function Skills() {
       borderColor: 'border-emerald-500/30',
       glow: 'shadow-emerald-500/20',
       description: 'Audio enhancement, background noise reduction, voice-over sync, and sound mixing.',
+    },
+    {
+      name: 'AI Video Creator & Specialist',
+      category: 'Generative AI & Video Workflows',
+      level: 'Advanced / Specialist',
+      icon: Bot,
+      color: 'from-amber-500 via-orange-500 to-rose-600',
+      textColor: 'text-amber-400',
+      borderColor: 'border-amber-500/30',
+      glow: 'shadow-amber-500/20',
+      description: 'Generating AI commercial videos, neural visual effects, AI voice-over integration, and generative storytelling.',
     },
   ];
 

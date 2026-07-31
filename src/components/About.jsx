@@ -90,11 +90,11 @@ export default function About() {
           >
             <div className="space-y-4">
               <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
-                Passionate Video Editing & Motion Specialist
+                Video Editing & Motion
               </h3>
 
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                Ambitious and dedicated Video Editing & Motion specialist with a strong passion for creating visually striking designs. Seeking a dynamic position to apply creative skills in a professional setting, eager to contribute fresh ideas while utilizing deep knowledge of design principles and industry-standard software.
+                Ambitious and dedicated in Video Editing & Motion with a strong passion for creating visually striking designs. Seeking a dynamic position to apply creative skills in a professional setting, eager to contribute fresh ideas while utilizing deep knowledge of design principles and industry-standard software.
               </p>
 
               <p className="text-slate-400 text-sm sm:text-base leading-relaxed">

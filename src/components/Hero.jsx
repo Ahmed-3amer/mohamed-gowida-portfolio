@@ -89,7 +89,7 @@ export default function Hero() {
               transition={{ duration: 0.7, delay: 0.2 }}
               className="text-slate-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 font-normal leading-relaxed"
             >
-              Hi, I'm <strong className="text-white font-semibold">Mohamed Gowida</strong> — a passionate Video Editing & Motion Specialist specialized in commercial marketing campaigns, promo edits, 2D/3D animation, and color grading.
+              Hi, I'm <strong className="text-white font-semibold">Mohamed Gowida</strong> — specialized in <strong className="text-white font-semibold">Video Editing & Motion</strong> for commercial marketing campaigns, promo edits, 2D/3D animation, and color grading.
             </motion.p>
 
             {/* CTAs */}
@@ -195,11 +195,12 @@ export default function Hero() {
               <div className="relative aspect-video w-full bg-black cursor-pointer" onClick={togglePlay}>
                 <video
                   ref={videoRef}
-                  src="/Showreel.mp4"
+                  src="/videos/hero-video.mp4"
                   autoPlay
                   loop
                   muted={isMuted}
                   playsInline
+                  preload="metadata"
                   className="w-full h-full object-cover"
                 />
 
