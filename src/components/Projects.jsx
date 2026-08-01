@@ -24,6 +24,53 @@ import {
 
 const GENERAL_DRIVE_LINK = "https://drive.google.com/drive/folders/1LGCMYJNyxstaGJ4yKGyIzEp2BgUJxcf0";
 
+const featuredProjects = [
+  {
+    id: 1,
+    title: 'IDEMA',
+    tag: 'Commercial Ads',
+    role: 'Lead Video Editor & Motion Artist',
+    tools: ['Premiere Pro', 'After Effects'],
+    description: 'High-converting commercial promo edit blending dynamic pacing, sound design, color grading, and motion graphics.',
+    videoUrl: 'https://res.cloudinary.com/dwreo5bi/video/upload/v1785526790/project-video_gvmyol.mp4',
+    accentColor: '#FF6B00',
+    borderColor: 'border-[#FF6B00]/40',
+  },
+  {
+    id: 2,
+    title: 'Shaheen',
+    tag: 'Promo & Montage',
+    role: 'Video Editor & Colorist',
+    tools: ['Premiere Pro', 'DaVinci Resolve'],
+    description: 'Cinematic commercial montage featuring smooth speed ramps, audio sync, and rich contrast color grading.',
+    videoUrl: 'https://res.cloudinary.com/dwreo5bi/video/upload/v1785588977/Shaheen_wszokg.mp4',
+    accentColor: '#00F0FF',
+    borderColor: 'border-[#00F0FF]/40',
+  },
+  {
+    id: 3,
+    title: 'Hosn New Branch',
+    tag: 'Branch Launch & Event',
+    role: 'Motion Artist & Editor',
+    tools: ['After Effects', 'Premiere Pro'],
+    description: 'Grand opening promo showcase cut with kinetic typography animations and corporate brand identity.',
+    videoUrl: 'https://res.cloudinary.com/dwreo5bi/video/upload/v1785588918/Hosn_New_Branch_mwbw8n.mp4',
+    accentColor: '#C084FC',
+    borderColor: 'border-purple-500/40',
+  },
+  {
+    id: 4,
+    title: 'Awan',
+    tag: 'Commercial Campaign',
+    role: 'Video Editor & Animator',
+    tools: ['After Effects', 'Audition'],
+    description: 'High-impact commercial marketing edit with custom 2D visual effects, logo reveals, and motion storyboards.',
+    videoUrl: 'https://res.cloudinary.com/dwreo5bi/video/upload/v1785588794/Awan_qrcqeg.mp4',
+    accentColor: '#F59E0B',
+    borderColor: 'border-amber-500/40',
+  },
+];
+
 const driveCategories = [
   {
     id: 'ai',
@@ -95,9 +142,7 @@ const driveCategories = [
   },
 ];
 
-export default function Projects() {
-  const [activeTab, setActiveTab] = useState('all');
-  const [sliderPos, setSliderPos] = useState(50);
+function FeaturedVideoCard({ project }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef(null);
@@ -130,6 +175,124 @@ export default function Projects() {
     }
   };
 
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5 }}
+      className={`relative rounded-3xl overflow-hidden bg-[#080a0f] border ${project.borderColor} shadow-2xl shadow-black/80 group flex flex-col justify-between hover:-translate-y-1 transition-all duration-300`}
+    >
+      {/* Top Bar Overlay */}
+      <div className="absolute top-0 left-0 right-0 z-20 px-5 py-3.5 bg-gradient-to-b from-black/90 via-black/50 to-transparent flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <span className="relative flex h-2.5 w-2.5">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style={{ backgroundColor: project.accentColor }}></span>
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5" style={{ backgroundColor: project.accentColor }}></span>
+          </span>
+          <span className="text-[11px] font-mono tracking-wider font-semibold text-white uppercase bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10">
+            {project.tag}
+          </span>
+        </div>
+
+        {/* Audio Waveform & Mute Button */}
+        <div className="flex items-center gap-2">
+          {!isMuted && (
+            <div className="flex items-center gap-1 h-3">
+              <span className="w-0.5 h-full animate-bounce" style={{ backgroundColor: project.accentColor, animationDelay: '0ms' }} />
+              <span className="w-0.5 h-full animate-bounce" style={{ backgroundColor: project.accentColor, animationDelay: '150ms' }} />
+              <span className="w-0.5 h-full animate-bounce" style={{ backgroundColor: project.accentColor, animationDelay: '300ms' }} />
+            </div>
+          )}
+
+          <button
+            onClick={toggleMute}
+            className="p-1.5 rounded-lg bg-black/60 border border-white/15 text-white hover:bg-[#FF6B00] transition-colors"
+            title={isMuted ? 'Unmute Audio' : 'Mute Audio'}
+          >
+            {isMuted ? <VolumeX className="w-3.5 h-3.5 text-slate-300" /> : <Volume2 className="w-3.5 h-3.5 text-[#00F0FF]" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Main Video Element */}
+      <div>
+        <div className="relative aspect-video w-full bg-black cursor-pointer overflow-hidden" onClick={togglePlay}>
+          <video
+            ref={videoRef}
+            src={project.videoUrl}
+            playsInline
+            preload="metadata"
+            loop
+            muted={isMuted}
+            className="w-full h-full object-cover"
+          />
+
+          {!isPlaying && (
+            <div className="absolute inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center z-10 transition-opacity">
+              <div className="flex flex-col items-center gap-2">
+                <div className="w-16 h-16 rounded-full bg-gradient-to-r from-[#FF6B00] to-[#FF8C38] text-white flex items-center justify-center shadow-xl shadow-[#FF6B00]/50 group-hover:scale-110 transition-transform">
+                  <Play className="w-7 h-7 fill-current ml-1" />
+                </div>
+                <span className="text-[10px] font-mono tracking-widest text-slate-200 uppercase bg-black/70 px-2.5 py-0.5 rounded-full border border-white/10">
+                  Play {project.title} Showcase
+                </span>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Card Info Content */}
+        <div className="p-6 space-y-3">
+          <div className="flex items-center justify-between">
+            <h3 className="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-[#FF6B00] transition-colors">
+              {project.title}
+            </h3>
+            <span className="text-xs font-mono text-[#FF6B00] font-medium">{project.role}</span>
+          </div>
+
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+            {project.description}
+          </p>
+        </div>
+      </div>
+
+      {/* Card Footer Tools & Control Actions */}
+      <div className="px-6 py-4 bg-[#10141d]/90 backdrop-blur-md border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-1.5">
+          {project.tools.map((tool, idx) => (
+            <span key={idx} className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/10">
+              {tool}
+            </span>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            onClick={togglePlay}
+            className="px-3.5 py-1.5 rounded-xl bg-[#FF6B00] hover:bg-[#FF8C38] text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-md shadow-[#FF6B00]/20"
+          >
+            <Play className="w-3 h-3 fill-current" />
+            <span>{isPlaying ? 'Pause' : 'Play'}</span>
+          </button>
+
+          <button
+            onClick={handleFullscreen}
+            className="p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white transition-colors"
+            title="Fullscreen"
+          >
+            <Maximize2 className="w-3.5 h-3.5 text-[#00F0FF]" />
+          </button>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+export default function Projects() {
+  const [activeTab, setActiveTab] = useState('all');
+  const [sliderPos, setSliderPos] = useState(50);
+
   const filteredCategories = activeTab === 'all'
     ? driveCategories
     : driveCategories.filter((cat) => cat.id === activeTab);
@@ -146,125 +309,33 @@ export default function Projects() {
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#10141d] border border-white/10 text-[#FF6B00] text-xs font-mono tracking-wider uppercase shadow-inner">
             <Film className="w-4 h-4" />
-            <span>Featured Masterpiece & Drive Vault</span>
+            <span>Featured Portfolio & Work Directory</span>
           </div>
 
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
-            SELECTED WORK & <br />
+            SELECTED PROJECTS & <br />
             <span className="text-gradient-amber">PROJECT VAULT DIRECTORY</span>
           </h2>
 
           <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
-            Watch our featured commercial video masterpiece below, or explore organized Google Drive folders containing 50+ video edits, 2D motion animations, and promotional cuts.
+            Explore 4 of our featured commercial video edits below, or browse organized Google Drive folders containing 50+ video projects, 2D motion graphics, and promotional cuts.
           </p>
         </div>
 
-        {/* 🎬 1. FEATURED PROJECT VIDEO PLAYER */}
-        <div className="max-w-5xl mx-auto">
-          <div className="relative rounded-3xl overflow-hidden bg-[#080a0f] border border-white/20 shadow-2xl shadow-black/90 group">
-            
-            {/* Top Bar Header Overlay */}
-            <div className="absolute top-0 left-0 right-0 z-20 px-6 py-4 bg-gradient-to-b from-black/90 via-black/50 to-transparent flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00F0FF] opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#00F0FF]"></span>
-                </span>
-                <span className="text-xs font-mono tracking-wider font-semibold text-white uppercase bg-black/60 backdrop-blur-md px-3 py-1 rounded-md border border-white/10">
-                  Featured Commercial Masterpiece
-                </span>
-              </div>
-
-              {/* Audio & Mute Control */}
-              <div className="flex items-center gap-3">
-                {!isMuted && (
-                  <div className="flex items-center gap-1 h-3.5">
-                    <span className="w-0.5 h-full bg-[#00F0FF] animate-bounce" style={{ animationDelay: '0ms' }} />
-                    <span className="w-0.5 h-full bg-[#00F0FF] animate-bounce" style={{ animationDelay: '150ms' }} />
-                    <span className="w-0.5 h-full bg-[#00F0FF] animate-bounce" style={{ animationDelay: '300ms' }} />
-                    <span className="w-0.5 h-full bg-[#00F0FF] animate-bounce" style={{ animationDelay: '450ms' }} />
-                  </div>
-                )}
-
-                <button
-                  onClick={toggleMute}
-                  className="p-2 rounded-lg bg-black/60 border border-white/15 text-white hover:bg-[#FF6B00] transition-colors"
-                  title={isMuted ? 'Unmute Audio' : 'Mute Audio'}
-                >
-                  {isMuted ? <VolumeX className="w-4 h-4 text-slate-300" /> : <Volume2 className="w-4 h-4 text-[#00F0FF]" />}
-                </button>
-              </div>
+        {/* 🎬 1. FEATURED 4 PROJECTS VIDEO GRID (2x2) */}
+        <div className="space-y-6">
+          <div className="flex items-center justify-between pb-4 border-b border-white/10">
+            <div className="flex items-center gap-2 text-xs font-mono text-[#00F0FF]">
+              <Sparkles className="w-4 h-4" />
+              <span>Featured Video Showcases (4 Projects)</span>
             </div>
+            <span className="text-xs font-mono text-slate-400">Interactive Players</span>
+          </div>
 
-            {/* Video Canvas Container */}
-            <div className="relative aspect-video w-full bg-black cursor-pointer" onClick={togglePlay}>
-              <video
-                ref={videoRef}
-                src="https://res.cloudinary.com/dwreo5bi/video/upload/v1785526790/project-video_gvmyol.mp4"
-                playsInline
-                preload="metadata"
-                loop
-                muted={isMuted}
-                className="w-full h-full object-cover"
-              />
-
-              {/* Center Overlay Play Button when paused */}
-              {!isPlaying && (
-                <div className="absolute inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center z-10 transition-opacity">
-                  <div className="flex flex-col items-center gap-3">
-                    <div className="w-20 h-20 rounded-full bg-gradient-to-r from-[#FF6B00] to-[#FF8C38] text-white flex items-center justify-center shadow-2xl shadow-[#FF6B00]/60 hover:scale-110 transition-transform">
-                      <Play className="w-8 h-8 fill-current ml-1" />
-                    </div>
-                    <span className="text-xs font-mono tracking-widest text-slate-200 uppercase bg-black/70 px-3 py-1 rounded-full border border-white/10">
-                      Click to Play Featured Video
-                    </span>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Video Player Bottom Footer Bar */}
-            <div className="px-6 py-4 bg-[#10141d]/95 backdrop-blur-md border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-4">
-                <button
-                  onClick={togglePlay}
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FF6B00] hover:bg-[#FF8C38] text-white text-xs font-bold transition-all shadow-md shadow-[#FF6B00]/20"
-                >
-                  {isPlaying ? (
-                    <>
-                      <span className="w-2.5 h-2.5 rounded-xs bg-white" />
-                      <span>Pause Video</span>
-                    </>
-                  ) : (
-                    <>
-                      <Play className="w-3.5 h-3.5 fill-current" />
-                      <span>Play Showcase</span>
-                    </>
-                  )}
-                </button>
-
-                <div className="hidden sm:block">
-                  <h4 className="text-sm font-bold text-white leading-tight">Commercial Marketing & VFX Campaign</h4>
-                  <p className="text-xs text-slate-400 font-mono">Edited & Produced by Mohamed Gowida</p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <span className="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-mono text-slate-300">
-                  <Award className="w-3.5 h-3.5 text-[#00F0FF]" />
-                  <span>Premiere Pro & After Effects</span>
-                </span>
-
-                <button
-                  onClick={handleFullscreen}
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white text-xs font-semibold transition-colors"
-                >
-                  <Maximize2 className="w-3.5 h-3.5 text-[#00F0FF]" />
-                  <span className="hidden sm:inline">Fullscreen</span>
-                </button>
-              </div>
-            </div>
-
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {featuredProjects.map((project) => (
+              <FeaturedVideoCard key={project.id} project={project} />
+            ))}
           </div>
         </div>
 
