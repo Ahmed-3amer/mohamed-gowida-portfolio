@@ -196,6 +196,7 @@ export default function Hero() {
                 <video
                   ref={videoRef}
                   src="https://res.cloudinary.com/dwreo5bi/video/upload/v1785521473/hero-video_hskrwz.mp4"
+                  poster="https://res.cloudinary.com/dwreo5bi/video/upload/so_1.0/v1785521473/hero-video_hskrwz.jpg"
                   autoPlay
                   loop
                   muted={isMuted}

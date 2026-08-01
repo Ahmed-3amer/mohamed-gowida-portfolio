@@ -33,6 +33,7 @@ const featuredProjects = [
     tools: ['Premiere Pro', 'After Effects'],
     description: 'High-converting commercial promo edit blending dynamic pacing, sound design, color grading, and motion graphics.',
     videoUrl: 'https://res.cloudinary.com/dwreo5bi/video/upload/v1785526790/project-video_gvmyol.mp4',
+    posterUrl: 'https://res.cloudinary.com/dwreo5bi/video/upload/so_1.0/v1785526790/project-video_gvmyol.jpg',
     accentColor: '#FF6B00',
     borderColor: 'border-[#FF6B00]/40',
   },
@@ -44,6 +45,7 @@ const featuredProjects = [
     tools: ['Premiere Pro', 'DaVinci Resolve'],
     description: 'Cinematic commercial montage featuring smooth speed ramps, audio sync, and rich contrast color grading.',
     videoUrl: 'https://res.cloudinary.com/dwreo5bi/video/upload/v1785588977/Shaheen_wszokg.mp4',
+    posterUrl: 'https://res.cloudinary.com/dwreo5bi/video/upload/so_1.0/v1785588977/Shaheen_wszokg.jpg',
     accentColor: '#00F0FF',
     borderColor: 'border-[#00F0FF]/40',
   },
@@ -55,6 +57,7 @@ const featuredProjects = [
     tools: ['After Effects', 'Premiere Pro'],
     description: 'Grand opening promo showcase cut with kinetic typography animations and corporate brand identity.',
     videoUrl: 'https://res.cloudinary.com/dwreo5bi/video/upload/v1785588918/Hosn_New_Branch_mwbw8n.mp4',
+    posterUrl: 'https://res.cloudinary.com/dwreo5bi/video/upload/so_1.0/v1785588918/Hosn_New_Branch_mwbw8n.jpg',
     accentColor: '#C084FC',
     borderColor: 'border-purple-500/40',
   },
@@ -66,6 +69,7 @@ const featuredProjects = [
     tools: ['After Effects', 'Audition'],
     description: 'High-impact commercial marketing edit with custom 2D visual effects, logo reveals, and motion storyboards.',
     videoUrl: 'https://res.cloudinary.com/dwreo5bi/video/upload/v1785588794/Awan_qrcqeg.mp4',
+    posterUrl: 'https://res.cloudinary.com/dwreo5bi/video/upload/so_1.0/v1785588794/Awan_qrcqeg.jpg',
     accentColor: '#F59E0B',
     borderColor: 'border-amber-500/40',
   },
@@ -221,8 +225,9 @@ function FeaturedVideoCard({ project }) {
           <video
             ref={videoRef}
             src={project.videoUrl}
+            poster={project.posterUrl}
             playsInline
-            preload="metadata"
+            preload="auto"
             loop
             muted={isMuted}
             className="w-full h-full object-cover"
