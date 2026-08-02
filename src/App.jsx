@@ -1,15 +1,17 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, lazy, Suspense } from 'react';
 import Lenis from 'lenis';
 
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
-import Experience from './components/Experience';
-import Skills from './components/Skills';
-import Workshops from './components/Workshops';
-import Projects from './components/Projects';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
+
+// Lazy load below-the-fold sections for instant initial page render
+const About = lazy(() => import('./components/About'));
+const Experience = lazy(() => import('./components/Experience'));
+const Skills = lazy(() => import('./components/Skills'));
+const Workshops = lazy(() => import('./components/Workshops'));
+const Projects = lazy(() => import('./components/Projects'));
+const Contact = lazy(() => import('./components/Contact'));
+const Footer = lazy(() => import('./components/Footer'));
 
 export default function App() {
   useEffect(() => {
@@ -38,14 +40,18 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
-        <About />
-        <Experience />
-        <Skills />
-        <Workshops />
-        <Projects />
-        <Contact />
+        <Suspense fallback={<div className="py-20 text-center text-slate-500 text-sm">Loading portfolio contents...</div>}>
+          <About />
+          <Experience />
+          <Skills />
+          <Workshops />
+          <Projects />
+          <Contact />
+        </Suspense>
       </main>
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
     </div>
   );
 }
